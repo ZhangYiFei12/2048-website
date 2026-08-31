@@ -7,4 +7,4 @@ pages_build_output_dir = "public"
 [[d1_databases]]
 binding = "DB"
 database_name = "2048-game"
-database_id = "REPLACE_WITH_REAL_D1_ID"
+database_id = "f670511f-6c67-45f8-a960-873e806bea25"
