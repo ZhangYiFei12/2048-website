@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>2048 · 在线对战</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="left">
+      <h1>2048</h1>
+      <div class="scores">
+        <div class="score-box"><div class="label">得分</div><div class="value" id="score">0</div></div>
+        <div class="score-box"><div class="label">最高</div><div class="value" id="best">0</div></div>
+      </div>
+    </div>
+    <div class="auth">
+      <span id="user-name" class="hidden"></span>
+      <button id="btn-login" class="btn-login">登录 / 注册</button>
+      <button id="btn-logout" class="btn-logout hidden">退出</button>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="mode-switch">
+      <button id="btn-solo" class="active">单人</button>
+      <button id="btn-battle">对战</button>
+    </div>
+    <div class="right">
+      <button id="btn-leaderboard">🏆 排行榜</button>
+      <button id="btn-records">战绩</button>
+      <button id="new-game">新游戏</button>
+    </div>
+  </div>
+
+  <div class="hint" id="hint">键盘方向键 / WASD / 鼠标拖动或手指滑动。单人模式下，游戏结束若已登录将自动上传成绩到排行榜。</div>
+
+  <div id="p2p-panel" class="hidden">
+    <div class="p2p-row">
+      <button id="btn-create">创建对战</button>
+      <button id="btn-join">加入对战</button>
+      <button id="btn-connect">连接</button>
+      <button id="btn-copy">复制</button>
+      <button id="btn-disconnect">断开</button>
+    </div>
+    <textarea id="p2p-code" rows="3" placeholder="粘贴或生成邀请码"></textarea>
+    <div class="p2p-status" id="p2p-status">未连接</div>
+    <div class="p2p-help" id="p2p-help">点「创建对战」生成邀请码发给对方（微信/QQ均可），对方粘贴后点「加入对战」。</div>
+  </div>
+
+  <div class="boards">
+    <div class="board-col" id="my-col">
+      <div class="board-label">我的棋盘</div>
+      <div class="game-wrap">
+        <div class="board" id="board"></div>
+        <div class="overlay" id="overlay">
+          <h2 id="overlay-title">游戏结束</h2>
+          <p id="overlay-msg"></p>
+          <p class="sub" id="overlay-sub"></p>
+          <button id="overlay-btn">再来一局</button>
+        </div>
+      </div>
+    </div>
+    <div class="board-col hidden" id="opp-col">
+      <div class="board-label">对方得分：<b id="opp-score">0</b></div>
+      <div class="board board-mini" id="board-opp"></div>
+    </div>
+  </div>
+
+  <footer>合并相同的数字，凑出 2048！登录后可参与排行榜比拼。<br>联机对战：WebRTC 点对点直连，无需服务器</footer>
+</div>
+
+<!-- 登录/注册弹窗 -->
+<div class="modal-mask hidden" id="auth-mask">
+  <div class="modal" style="max-width:360px">
+    <h3 id="auth-title">登录</h3>
+    <div class="modal-body">
+      <div class="auth-form">
+        <input id="auth-user" placeholder="用户名（3-20 字符）" autocomplete="username">
+        <input id="auth-pass" type="password" placeholder="密码（至少 6 位）" autocomplete="current-password">
+        <div class="modal-err hidden" id="auth-err"></div>
+      </div>
+    </div>
+    <div class="modal-btns">
+      <button id="auth-submit" class="primary">登录</button>
+      <button id="auth-close">取消</button>
+    </div>
+    <p class="switch-text" id="auth-switch">没有账号？去注册</p>
+  </div>
+</div>
+
+<!-- 排行榜弹窗 -->
+<div class="modal-mask hidden" id="lb-mask">
+  <div class="modal">
+    <h3>🏆 排行榜（最高分）</h3>
+    <div class="modal-body" id="lb-body"></div>
+    <div class="modal-btns">
+      <button id="lb-close" class="primary">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 战绩弹窗 -->
+<div class="modal-mask hidden" id="rec-mask">
+  <div class="modal">
+    <h3>我的战绩</h3>
+    <div class="modal-body" id="rec-body"></div>
+    <div class="modal-btns">
+      <button id="rec-clear">清空本地战绩</button>
+      <button id="rec-close" class="primary">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+<script src="p2p.js"></script>
+</body>
+</html>
