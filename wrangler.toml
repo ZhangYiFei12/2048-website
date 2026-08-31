@@ -2,9 +2,3 @@
 name = "2048-website"
 compatibility_date = "2025-01-01"
 pages_build_output_dir = "public"
-
-# D1 数据库绑定（部署前用 wrangler d1 create 创建后填入真实 database_id）
-[[d1_databases]]
-binding = "DB"
-database_name = "2048-game"
-database_id = "f670511f-6c67-45f8-a960-873e806bea25"
